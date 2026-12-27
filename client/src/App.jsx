@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMatchSocket } from './hooks/useMatchSocket';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
 const MATCH_ID = 'demo';
 
 export default function App() {
@@ -53,7 +54,7 @@ export default function App() {
 
   useEffect(() => {
     if (tab === 'leaderboard') {
-      fetch(`/api/matches/${MATCH_ID}/leaderboard`)
+      fetch(`${API_BASE}/api/matches/${MATCH_ID}/leaderboard`)
         .then((r) => r.json())
         .then((d) => setLeaderboard(d.leaderboard || []))
         .catch(() => {});
@@ -89,7 +90,7 @@ export default function App() {
   async function submitPrediction() {
     setPredMsg('');
     if (!token) return setPredMsg('Sign in first to predict.');
-    const res = await fetch(`/api/matches/${MATCH_ID}/predictions`, {
+    const res = await fetch(`${API_BASE}/api/matches/${MATCH_ID}/predictions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -109,7 +110,7 @@ export default function App() {
     e.preventDefault();
     setChatMsg('');
     if (!token) return setChatMsg('Sign in first to chat.');
-    const res = await fetch(`/api/matches/${MATCH_ID}/chat`, {
+    const res = await fetch(`${API_BASE}/api/matches/${MATCH_ID}/chat`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -128,7 +129,7 @@ export default function App() {
     setAskLoading(true);
     setAnswer('');
     try {
-      const res = await fetch(`/api/matches/${MATCH_ID}/ask`, {
+      const res = await fetch(`${API_BASE}/api/matches/${MATCH_ID}/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question }),

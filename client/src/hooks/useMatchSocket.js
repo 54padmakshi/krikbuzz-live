@@ -13,9 +13,11 @@ export function useMatchSocket(matchId = 'demo') {
     const connect = () => {
       if (!active) return;
       const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
-      ws = new WebSocket(
-        `${protocol}://${window.location.host}/ws?matchId=${matchId}&since=${lastSeqRef.current}`
-      );
+     const apiBase = import.meta.env.VITE_API_URL || '';
+const wsUrl = apiBase
+  ? `${apiBase.replace(/^http/, 'ws')}/ws?matchId=${matchId}&since=${lastSeqRef.current}`
+  : `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.host}/ws?matchId=${matchId}&since=${lastSeqRef.current}`;
+ws = new WebSocket(wsUrl);
 
       ws.onopen = () => setConnected(true);
 
